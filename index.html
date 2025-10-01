@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Cook Something — Idea for Today</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="One-tap recipe ideas powered by TheMealDB. Single result per click, with favorites and i18n.">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <nav class="nav container" aria-label="Main menu">
+    <a class="brand" href="index.html" data-i18n="brand">Cook Something</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">☰</button>
+    <ul id="nav-menu" class="nav-menu">
+      <li><a href="index.html" aria-current="page" data-i18n="nav.home">Home</a></li>
+      <li><a href="activities.html" data-i18n="nav.pick">Pick ideas</a></li>
+      <li><a href="about.html" data-i18n="nav.about">About</a></li>
+    </ul>
+    <button class="btn tiny" id="themeToggle" aria-label="Toggle theme" data-i18n="theme">Theme</button>
+    <button class="btn tiny" id="langToggle" aria-label="Change language" data-i18n="language">Language</button>
+  </nav>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <h1 data-i18n="home.title">A single recipe idea</h1>
+    <p data-i18n="home.subtitle">Click to get exactly one cooking idea. Powered by TheMealDB.</p>
+    <div class="actions">
+      <button id="randomBtn" class="btn primary" data-i18n="home.get">Get a recipe</button>
+    </div>
+    <div id="activityCard" class="card" aria-live="polite" aria-busy="false">
+      <p class="muted" data-i18n="home.prompt">Press “Get a recipe”.</p>
+    </div>
+    <div class="card actions-row">
+      <button class="btn" id="saveFav" data-i18n="common.save">Save to favorites</button>
+      <button class="btn" id="copyIdea" data-i18n="common.copy">Copy</button>
+      <button class="btn" id="shareIdea" data-i18n="common.share">Share</button>
+    </div>
+  </section>
+
+  <section class="grid-3">
+    <article class="card">
+      <h2 data-i18n="home.latest">Latest recipes</h2>
+      <ul id="historyList" class="bullet"></ul>
+    </article>
+    <article class="card">
+      <h2 data-i18n="home.favorites">Favorites</h2>
+      <ul id="favList" class="bullet"></ul>
+      <div class="actions-row">
+        <button class="btn tiny" id="clearFav" data-i18n="home.clearFav">Clear favorites</button>
+        <button class="btn tiny" id="exportFav" data-i18n="home.exportFav">Download favorites (TXT)</button>
+      </div>
+    </article>
+    <article class="card">
+      <h2 data-i18n="home.stats">Stats</h2>
+      <p id="ideasToday" data-i18n="home.ideasToday">Ideas generated today: 0</p>
+      <p id="favCount" data-i18n="home.favCount">Favorites saved: 0</p>
+      <div class="actions-row">
+        <button class="btn tiny" id="resetStats" data-i18n="home.reset">Reset stats</button>
+      </div>
+    </article>
+  </section>
+
+  <div class="card">
+    <p class="muted" data-i18n="home.upsell">Want more than one idea? Unlock bulk ideas for <strong>€15</strong> — demo only.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container small">
+    <p>© 2025. Emil Tokranov. Seinäjoki University of Applied Sciences</p>
+  </div>
+</footer>
+</body>
+</html>

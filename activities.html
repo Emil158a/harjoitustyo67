@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Pick a recipe — Cook Something</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Search a single recipe idea by category or keyword. Premium: cuisines paywall.">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <nav class="nav container" aria-label="Main menu">
+    <a class="brand" href="index.html" data-i18n="brand">Cook Something</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">☰</button>
+    <ul id="nav-menu" class="nav-menu">
+      <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+      <li><a href="activities.html" aria-current="page" data-i18n="nav.pick">Pick ideas</a></li>
+      <li><a href="about.html" data-i18n="nav.about">About</a></li>
+    </ul>
+    <button class="btn tiny" id="themeToggle" aria-label="Toggle theme" data-i18n="theme">Theme</button>
+    <button class="btn tiny" id="langToggle" aria-label="Change language" data-i18n="language">Language</button>
+  </nav>
+</header>
+
+<main class="container">
+  <h1 data-i18n="pick.title">Find one recipe</h1>
+
+  <div class="card" id="onboard">
+    <p data-i18n="pick.how">How to use: choose a <em>category</em> or type a <em>keyword</em> — then press Find. You’ll always get exactly one recipe.</p>
+  </div>
+
+  <form id="filters" class="card form-grid" aria-describedby="filterHelp">
+    <p id="filterHelp" class="muted" data-i18n="pick.help">You only need one field — category or keyword.</p>
+
+    <label for="category" data-i18n="pick.category">Category</label>
+    <select id="category" name="category">
+      <option value="" data-i18n="pick.any">(any)</option>
+      <option>Beef</option><option>Chicken</option><option>Dessert</option><option>Lamb</option>
+      <option>Miscellaneous</option><option>Pasta</option><option>Pork</option><option>Seafood</option>
+      <option>Side</option><option>Starter</option><option>Vegan</option><option>Vegetarian</option>
+      <option>Breakfast</option><option>Goat</option>
+    </select>
+
+    <label for="keyword" data-i18n="pick.keyword">Keyword</label>
+    <input id="keyword" type="text" placeholder="e.g. chicken, soup, curry">
+
+    <div class="form-actions">
+      <button class="btn primary" id="searchBtn" type="submit" data-i18n="pick.find">Find</button>
+      <button class="btn" id="clearBtn" type="button" data-i18n="pick.clear">Clear</button>
+    </div>
+  </form>
+
+  <fieldset class="card" style="border:1px dashed var(--line)">
+    <legend data-i18n="prem.legend">Premium: cuisines (locked)</legend>
+    <p class="muted" data-i18n="prem.note">Pay <strong>€15</strong> to access international recipes by country (demo only).</p>
+    <label for="cuisine" data-i18n="prem.country">Country (cuisine)</label>
+    <select id="cuisine">
+      <option value="" selected data-i18n="pick.any">(any)</option>
+      <option value="Italian">Italian</option>
+      <option value="Japanese">Japanese</option>
+      <option value="Mexican">Mexican</option>
+      <option value="French">French</option>
+      <option value="Indian">Indian</option>
+      <option value="Chinese">Chinese</option>
+      <option value="Turkish">Turkish</option>
+      <option value="Greek">Greek</option>
+      <option value="Spanish">Spanish</option>
+      <option value="Thai">Thai</option>
+    </select>
+  </fieldset>
+
+  <section aria-live="polite" id="results" class="results-grid"></section>
+</main>
+
+<footer class="site-footer">
+  <div class="container small">
+    <p>© 2025. Emil Tokranov. Seinäjoki University of Applied Sciences</p>
+  </div>
+</footer>
+</body>
+</html>
